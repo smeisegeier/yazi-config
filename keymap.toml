@@ -203,8 +203,8 @@ keymap = [
 	{ on = [ "o", "E" ], run = "sort extension --reverse",       desc = "Order by extension (reverse)" },
 	{ on = [ "o", "a" ], run = "sort alphabetical --reverse=no", desc = "Order alphabetically" },
 	{ on = [ "o", "A" ], run = "sort alphabetical --reverse",    desc = "Order alphabetically (reverse)" },
-	{ on = [ "o", "n" ], run = "sort natural --reverse=no",      desc = "Order naturally" },
-	{ on = [ "o", "N" ], run = "sort natural --reverse",         desc = "Order naturally (reverse)" },
+	{ on = [ "o", "o" ], run = "sort natural --reverse=no",      desc = "Order ordinally (natural)" },
+	{ on = [ "o", "O" ], run = "sort natural --reverse",         desc = "Order ordinally (natural, reverse)" },
 	{ on = [ "o", "s" ], run = "sort size --reverse=no",         desc = "Order by size" },
 	{ on = [ "o", "S" ], run = "sort size --reverse",            desc = "Order by size (reverse)" },
 

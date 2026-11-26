@@ -2,6 +2,10 @@
 
 Notable changes to this yazi config. CalVer: `vYY-MM-DD`, with a `.N` sequence suffix for additional versions released the same day.
 
+## v26-11-26.1
+### Changed
+- Natural sort moved from `o n` / `o N` to `o o` / `o O` ("order ordinally"). The F1 help page lists the new keys.
+
 ## v26-11-20.1
 ### Added
 - `t 4` … `t 9` switch to tabs 4–9, extending the existing `t 1` … `t 3` bindings.

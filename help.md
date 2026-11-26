@@ -18,7 +18,7 @@
   - `f` `f` - fuzzy search (fzf)
 - `z` - filter (in current folder)
 - `o` - order menu
-  - `o` `n` - order natural (default)
+  - `o` `o` - order ordinally (natural, default)
 - `g` - goto menu
   - `g` `h` - goto home
   - `g` `SPACE`- interactive
