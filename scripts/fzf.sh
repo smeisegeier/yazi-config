@@ -65,7 +65,8 @@ function get_disk() {
 
     case "$os_name" in
         macos)
-            selected=$(use_fzf "diskutil list | grep -E '^\s*([0-9]|Container)' | awk '{print \$4\"$DELIM\"\$5 \$6\"$DELIM\"\$NF}'" "4" "Select Disk Identifier: ")            
+            # identifier first ($NF is reliable; names may contain spaces), then size, then type/name
+            selected=$(use_fzf "diskutil list | grep -E '^\s*[0-9]+:' | awk '{id=\$NF; size=\$(NF-2)\" \"\$(NF-1); sub(/^[*+]/,\"\",size); d=\"\"; for(i=2;i<=NF-3;i++) d=d\" \"\$i; printf \"%-12s %10s  %s\\n\", id, size, d}'" "1" "Select Disk Identifier: ")
             ;;
         linux)
             selected=$(use_fzf "lsblk -l -o UUID,NAME,SIZE,MOUNTPOINT,FSTYPE,LABEL" "1" "Select Block Device UUID: ")
@@ -74,6 +75,34 @@ function get_disk() {
             selected=$(use_fzf "wmic diskdrive get Caption,Size,InterfaceType /value | findstr /R \"^Caption=.* ^Size=.*\" | awk -F= '{ORS=NR%2?\" \":\"\\n\"; print \$2}'" "1" "Select Disk Drive: ")
             ;;
     esac
+
+    echo "$selected" | to_clipboard
+    echo "$selected"
+}
+
+# Lists everything from `docker system df -v` (images, containers, volumes, build cache)
+# plus `docker network ls`, and copies the ID of the selected row
+# (image ID, container ID, volume name, cache ID, network ID).
+function get_docker() {
+    local selected
+    if ! check_commands docker; then return 1; fi
+    if ! docker info >/dev/null 2>&1; then
+        echo "docker daemon is not running"
+        return 1
+    fi
+
+    # Prefix each data row with its ID and section; skip headers and blank lines.
+    # Image rows: REPOSITORY TAG IMAGE_ID ..., so the ID is $3; elsewhere it is $1.
+    local prog='
+        /^Images space usage/        { sec="image";     next }
+        /^Containers space usage/    { sec="container"; next }
+        /^Local Volumes space usage/ { sec="volume";    next }
+        /^Build cache usage/         { sec="cache";     next }
+        /^Networks:/                 { sec="network";   next }
+        /^(REPOSITORY|CONTAINER ID|VOLUME NAME|CACHE ID|NETWORK ID)/ || NF == 0 { next }
+        { id = (sec == "image") ? $3 : $1; printf "%-14s %-10s %s\n", id, sec, $0 }'
+
+    selected=$(use_fzf "{ docker system df -v; echo Networks:; docker network ls; } | awk \"\$prog\"" "1" "Select Docker object: ")
 
     echo "$selected" | to_clipboard
     echo "$selected"
