@@ -208,6 +208,7 @@ prepend_previewers = [
     { url = "*.parquet", run = "duckdb" },
     { url = "*.db", run = "duckdb" },
     { url = "*.sqlite", run = "duckdb" },
+    { url = "*.sqlite3", run = "duckdb" },
     { url = "*.duckdb", run = "duckdb" },
 
     { url = "*.xlsx", run = "duckdb" },
