@@ -2,6 +2,16 @@
 
 Notable changes to this yazi config. CalVer: `vYY-MM-DD`, with a `.N` sequence suffix for additional versions released the same day.
 
+## v26-12-04.1
+### Added
+- `F` follows the hovered symlink to its real target (`plugins/follow-link.yazi`). A link to a folder opens that folder; a link to a file reveals it in its real parent folder. Listed on the F1 help page.
+
+### Changed
+- `g f` is gone; `F` replaces it. The old binding never worked, because `cd` doesn't expand `%f` and has no `-r` flag.
+
+### Fixed
+- The F1 help page follows the macOS appearance. It used glow's dark style in light mode, because glow can't detect the background under yazi's shell.
+
 ## v26-11-30.1
 ### Added
 - `.sqlite3` files get the DuckDB preview, like `.sqlite` and `.db`.

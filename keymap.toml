@@ -250,7 +250,7 @@ keymap = [
 	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Go to the config directory" },
 	{ on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Go to the downloads directory" },
 	{ on = [ "g", "e" ],       run = "cd /etc",   desc = "Go to the etc directory", for = "unix" },
-	{ on = [ "g", "f" ],       run = "cd -r %f",   desc = "follow symlink" },
+	{ on = "F",                run = "plugin follow-link",   desc = "Follow symlink to its real target" },
 	{ on = [ "g", "g" ],       run = "cd ~/repos",   desc = "Go to the git repo directory" },
 	{ on = [ "g", "h" ],       run = "cd ~",             desc = "Go to the home directory" },
 	{ on = [ "g", "i" ],       run = "cd ~/com~apple~CloudDocs",   desc = "-> icloud", for = "macos" },

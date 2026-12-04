@@ -23,6 +23,7 @@
   - `g` `h` - goto home
   - `g` `SPACE`- interactive
   - `g` `z` - go using zoxide
+- `F` - follow symlink to its real target
 - **`k` - custom menu**
 - `tab` - toggle file information
 - `DELETE` - delete files to trash
