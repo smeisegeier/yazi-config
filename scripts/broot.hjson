@@ -1,0 +1,6 @@
+# broot settings used when yazi launches broot (scripts/broot.sh).
+# Loaded after broot's own config, so these win.
+# Flags: d = dates, p = permissions, g = git status, h = hidden files
+default_flags: -dpgh
+date_time_format: "%y-%m-%d %H:%M"
+

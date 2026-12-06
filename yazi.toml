@@ -136,7 +136,8 @@ show-dir-size = [
     { run = 'ncdu -r --show-itemcount --color off %s1', block = true, desc = "📏 Show Size", for = "unix" }
 ]
 broot = [
-    { run = 'broot %s1', block = true, desc = "🌳 b-root dir" }
+    { run = '$YAZI_CONFIG_HOME/scripts/broot.sh --in %s1', block = true, desc = "🌳 b-root dir", for = "unix" },
+    { run = 'yzsh broot.sh --in %s1', block = true, desc = "🌳 b-root dir", for = "windows" },
 ]
 
 copy-tree = [

@@ -2,6 +2,11 @@
 
 Notable changes to this yazi config. CalVer: `vYY-MM-DD`, with a `.N` sequence suffix for additional versions released the same day.
 
+## v26-12-06.1
+### Changed
+- broot opened from yazi (`k b` and the folder opener) shows modification dates, permissions, git status and hidden files, with short dates (`26-12-06 14:32`). The settings live in `scripts/broot.hjson`, loaded on top of broot's own config, so plain `br` is unchanged.
+- broot opened from yazi follows the macOS appearance. It used its dark skin in light mode, because it can't detect the background under yazi. Light mode uses `scripts/broot-light.hjson`, broot's white skin without the pale yellows (git branch, status line).
+
 ## v26-12-04.1
 ### Added
 - `F` follows the hovered symlink to its real target (`plugins/follow-link.yazi`). A link to a folder opens that folder; a link to a file reveals it in its real parent folder. Listed on the F1 help page.
